@@ -10,16 +10,10 @@ from .settings import settings
 class XTTSRuntime:
     def __init__(self):
         self.device = settings.DEVICE if torch.cuda.is_available() else "cpu"
-        # Load model XTTS-v2. Nếu có viXTTS local, đặt USE_LOCAL=True và MODEL_LOCAL_DIR tới ckpt.
-        if settings.USE_LOCAL:
-            from TTS.tts.models.xtts import Xtts
-            from TTS.utils.manage import ModelManager
-            # [Inference] Ví dụ: load từ local nếu đã export checkpoint đầy đủ.
-            self.model = Xtts.init_from_config(settings.MODEL_LOCAL_DIR)
-            self.model.load_checkpoint(settings.MODEL_LOCAL_DIR, use_deepspeed=False)
-        else:
-            from TTS.api import TTS
-            self.model = TTS(settings.MODEL_NAME)
+        # Load model viXTTS từ local checkpoint
+        from TTS.tts.models.xtts import Xtts
+        self.model = Xtts.init_from_config(settings.MODEL_LOCAL_DIR)
+        self.model.load_checkpoint(settings.MODEL_LOCAL_DIR, use_deepspeed=False)
         self.model.to(self.device)
         self.sample_rate = settings.SAMPLE_RATE
 

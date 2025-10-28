@@ -20,6 +20,8 @@ RUN pip3 install --upgrade pip && \
 COPY app ./app
 COPY grpc ./grpc
 COPY README.md .
+COPY app/ckpts/vixtts ./app/ckpts/vixtts 
+# Copy checkpoint viXTTS vào container
 
 # Build gRPC stubs
 RUN python3 -m grpc_tools.protoc -I./grpc --python_out=./grpc --grpc_python_out=./grpc ./grpc/tts.proto && \

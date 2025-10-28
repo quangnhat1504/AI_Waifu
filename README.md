@@ -39,7 +39,7 @@ pip install -r requirements.txt
 ```
 
 2. (Optional) Add reference audio to `app/speakers/`
-3. (Optional) Add model checkpoints to `app/ckpts/vixtts/`
+3. Add model checkpoints to `app/ckpts/vixtts/` (required for viXTTS)
 
 ## Running the Services
 
