@@ -1,0 +1,13 @@
+fastapi==0.115.2
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+python-multipart==0.0.12
+# Coqui TTS (XTTS-v2)
+TTS==0.22.0
+soundfile==0.12.1
+numpy==1.26.4
+scipy==1.11.4
+# gRPC
+grpcio==1.66.1
+grpcio-tools==1.66.1
+# Torch will be installed via Dockerfile according to CUDA version

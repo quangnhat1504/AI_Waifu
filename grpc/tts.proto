@@ -1,0 +1,32 @@
+syntax = "proto3";
+package aiwaifu.tts;
+
+service TTSService {
+  rpc SynthesizeStream (TTSRequest) returns (stream TTSChunk);
+}
+
+message TTSRequest {
+  string text = 1;
+  string lang = 2;           // e.g., "vi"
+  string speaker_wav = 3;    // path hoặc URL nội bộ (tuỳ bạn)
+  float speed = 4;
+  float temperature = 5;
+}
+
+message TTSChunk {
+  oneof payload {
+    WavHeader header = 1;    // chunk đầu: metadata để client tạo file WAV
+    bytes pcm_chunk = 2;     // các chunk tiếp theo: PCM 16-bit little-endian
+    Done done = 3;           // chunk cuối: tổng số bytes PCM để client ghi header chính xác
+  }
+}
+
+message WavHeader {
+  int32 sample_rate = 1;
+  int32 channels = 2;        // 1 (mono)
+  int32 sample_width = 3;    // 2 bytes (16-bit)
+}
+
+message Done {
+  uint64 total_pcm_bytes = 1;
+}
